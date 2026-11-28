@@ -1,0 +1,642 @@
+/* ===== COLORS & FONTS (edit here to retheme) ===== */
+:root {
+  --navy: #0b1f4b;
+  --navy-dark: #07142f;
+  --gold: #e0a919;
+  --white: #ffffff;
+  --light: #f4f6fb;
+  --text: #2b3350;
+  --heading: "Fraunces", Georgia, serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--body);
+  color: var(--text);
+  line-height: 1.7;
+  background: var(--white);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+}
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ===== NAVBAR (sticky) ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  transition: box-shadow 0.3s;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+  font-family: var(--heading);
+  font-weight: 700;
+}
+.logo-mark {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+.nav-links a {
+  color: #dfe6ff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: 0.25s;
+}
+.nav-links a:hover {
+  color: var(--gold);
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--white);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ===== HERO ===== */
+/* >>> TO REPLACE THE HERO BACKGROUND: put your photo at images/college-banner.jpg
+   (or change the file name in the url() below). The navy gradient shows if the photo is missing. <<< */
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  background:
+    linear-gradient(105deg, rgba(7, 20, 47, 0.92) 30%, rgba(7, 20, 47, 0.55)),
+    url("campus building.jpg") center / cover no-repeat,
+    var(--navy);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+}
+.hero-content {
+  padding: 60px 0 80px;
+  max-width: 760px;
+  margin-left: max(4%, calc((100% - 1120px) / 2));
+  animation: rise 0.9s ease both;
+}
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  line-height: 1.1;
+  font-weight: 800;
+  border-left: 6px solid var(--gold);
+  padding-left: 20px;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin: 22px 0 34px 26px;
+  color: #dfe6ff;
+}
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-left: 26px;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: 700;
+  border: 2px solid transparent;
+  transition: 0.25s;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover {
+  background: #f3c13c;
+  transform: translateY(-3px);
+}
+.btn-outline {
+  border-color: var(--white);
+  color: var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+.btn-navy {
+  background: var(--navy);
+  color: var(--white);
+  margin-top: 10px;
+}
+.btn-navy:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 90px 0;
+}
+.section-light {
+  background: var(--light);
+}
+h2 {
+  font-family: var(--heading);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--navy);
+  line-height: 1.2;
+}
+h2.light {
+  color: var(--white);
+}
+.center {
+  text-align: center;
+}
+.bar {
+  width: 70px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 4px;
+  margin: 14px 0 26px;
+}
+.center-bar {
+  margin: 14px auto 46px;
+}
+.hint {
+  margin: -26px 0 30px;
+  font-size: 0.9rem;
+}
+
+/* ===== ABOUT ===== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.about-grid p {
+  margin-bottom: 14px;
+}
+.img-box,
+.g-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--navy), #1d3a85);
+}
+.img-box {
+  aspect-ratio: 4 / 3;
+  box-shadow: 14px 14px 0 var(--gold);
+}
+.img-box img,
+.g-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: grid;
+  gap: 24px;
+}
+.programs {
+  grid-template-columns: repeat(3, 1fr);
+}
+.values {
+  grid-template-columns: repeat(3, 1fr);
+}
+.contact {
+  grid-template-columns: repeat(4, 1fr);
+}
+.card {
+  background: var(--white);
+  padding: 32px 26px;
+  border-radius: 14px;
+  border-top: 5px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(11, 31, 75, 0.08);
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.section-light .card {
+  background: var(--white);
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(11, 31, 75, 0.16);
+}
+.icon {
+  font-size: 2.2rem;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+.card h3 {
+  font-family: var(--heading);
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.card p {
+  font-size: 0.95rem;
+}
+.link {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+}
+.link:hover {
+  color: var(--gold);
+}
+.values .card,
+.contact .card {
+  text-align: center;
+}
+.values .icon,
+.contact .icon {
+  margin-inline: auto;
+}
+
+/* ===== MISSION & VISION ===== */
+.mv {
+  background: linear-gradient(160deg, var(--navy), var(--navy-dark));
+}
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.mv-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(224, 169, 25, 0.5);
+  border-radius: 14px;
+  padding: 40px 34px;
+  color: #e6ecff;
+  transition: 0.3s;
+}
+.mv-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-6px);
+}
+.mv-card h3 {
+  font-family: var(--heading);
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 230px;
+  gap: 16px;
+}
+.g-item {
+  cursor: pointer;
+  margin: 0;
+}
+.g-item.big {
+  grid-row: span 2;
+}
+.g-item.wide {
+  grid-column: span 2;
+}
+.g-item:hover img {
+  transform: scale(1.08);
+}
+.g-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 30px 16px 12px;
+  color: var(--white);
+  font-weight: 600;
+  background: linear-gradient(transparent, rgba(7, 20, 47, 0.85));
+  z-index: 1;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 20, 47, 0.92);
+  display: none;
+  place-items: center;
+  z-index: 200;
+  padding: 20px;
+}
+.lightbox img {
+  max-height: 88vh;
+  border-radius: 10px;
+  border: 4px solid var(--gold);
+}
+.lb-close {
+  position: absolute;
+  top: 14px;
+  right: 26px;
+  font-size: 2.6rem;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* ===== CONTACT / SOCIAL ===== */
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.social a {
+  padding: 10px 22px;
+  border: 2px solid var(--navy);
+  border-radius: 30px;
+  font-weight: 600;
+  color: var(--navy);
+  transition: 0.25s;
+}
+.social a:hover {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy-dark);
+  color: #c7d2f5;
+  padding-top: 56px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+.footer h3 {
+  font-family: var(--heading);
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.footer h4 {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.footer-grid a {
+  display: block;
+  margin-bottom: 6px;
+  transition: 0.2s;
+}
+.footer-grid a:hover {
+  color: var(--gold);
+  padding-left: 4px;
+}
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+  margin: 0;
+}
+.social-icons a:hover {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0;
+}
+.copy {
+  text-align: center;
+  margin-top: 40px;
+  padding: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 90;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+.to-top:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .programs,
+  .values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-grid,
+  .mv-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 820px) {
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--navy-dark);
+    padding: 10px 4%;
+    display: none;
+  }
+  .logo-text {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 600px) {
+  .programs,
+  .values,
+  .contact,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+  .g-item.big,
+  .g-item.wide {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .img-box {
+    box-shadow: 8px 8px 0 var(--gold);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =====================================================
+   MGA GIBALHIN GIKAN SA JS PADUNG SA CSS
+   ===================================================== */
+
+/* ===== Mobile menu (ilis sa JS #1) ===== */
+@media (max-width: 820px) {
+  .nav-toggle:focus ~ nav .nav-links,
+  .nav-links:focus-within {
+    display: flex;
+  }
+}
+
+/* ===== Fade-in on scroll + navbar shadow (ilis sa JS #3 ug #4) ===== */
+@supports (animation-timeline: view()) {
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(34px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .reveal {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  @keyframes nav-shadow {
+    to { box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3); }
+  }
+  .navbar {
+    animation: nav-shadow linear both;
+    animation-timeline: scroll();
+    animation-range: 0 20px;
+  }
+}
+
+/* ===== Active nav link (ilis sa JS #4) ===== */
+@supports selector(:target-current) {
+  .nav-links { scroll-target-group: auto; }
+  .nav-links a:target-current {
+    color: var(--navy);
+    background: var(--gold);
+  }
+}
+
+/* ===== Missing image placeholder (ilis sa JS #6) ===== */
+.img-box img,
+.g-item img {
+  position: relative;
+  color: transparent;
+}
+.img-box img::after,
+.g-item img::after {
+  content: attr(alt) "\A add this photo in /images";
+  white-space: pre;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy), #1d3a85);
+  color: #b9c6f0;
+  font-size: 0.85rem;
+}
+
+/* ===== Dili mahimo sa CSS ra, gitago ===== */
+
+.nav-links.open {
+  display: flex;
+}
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.occLogo{
+  width: 50px;
+  height: 50px;
+}
+
